@@ -33,7 +33,7 @@ en:
         title: "Home"
         kicker: "Hi, I'm René"
         headline: "One developer.<br>A fleet of agents."
-        lead: "I orchestrate AI agents that design, code, test and ship, and I bring the engineering judgement that keeps them honest. <a href=\"#apps\" class=\"hero-link\">TidyDrive</a> went from a sketch to a signed, notarized release in a single day."
+        lead: "I orchestrate AI agents that design, code, test and ship, and I bring the engineering judgement that keeps them honest. My own Mac apps are built this way: <a href=\"#apps\" class=\"hero-link\">TidyDrive</a> went from a sketch to a signed, notarized release in a single day, and <a href=\"#apps\" class=\"hero-link\">StayAwake</a> followed."
         pitch: "Want that speed on your own product? Idea to production, CTO as a service, or a second pair of senior eyes."
         say_hello: "Start a Project"
         view_work: "View Work"
