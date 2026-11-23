@@ -2,8 +2,8 @@
 nav.fixed.top-0.w-full.z-50.transition-all.duration-300.bg-transparent
   .max-w-6xl.mx-auto.px-4.sm:px-6.lg:px-8
     .flex.items-center.justify-between.h-16.md:h-20
-      a.flex-shrink-0 href="#home"
-        = image_tag('logo.svg', class: "h-10 md:h-14 nav-logo nav-logo-white transition-all duration-300", loading: :lazy)
+      a.flex-shrink-0 href="#home" aria-label="René Weteling"
+        = image_tag('logo.svg', alt: "René Weteling", width: 67, height: 40, class: "h-10 md:h-14 nav-logo nav-logo-white transition-all duration-300", loading: :eager)
 
       / Desktop nav
       #nav-links.hidden.md:flex.items-center.gap-6
@@ -85,14 +85,14 @@ header#home.relative.min-h-screen.bg-gray-950.text-white.flex.items-center.overf
       / Portrait with an offset frame, same idea as the maker section on the TidyDrive site
       figure.hero-photo data-aos="fade-up" data-aos-delay="200"
         .hero-photo-frame
-          = image_tag('rene_org.jpg', alt: 'René Weteling', loading: :eager, width: 898, height: 898)
+          = image_tag('rene_hero_880.webp', alt: 'René Weteling', loading: :eager, fetchpriority: :high, width: 880, height: 880, srcset: "#{asset_path('rene_hero_440.webp')} 440w, #{asset_path('rene_hero_880.webp')} 880w", sizes: "(min-width: 1024px) 440px, 280px")
           .hero-photo-caption
             span René Weteling
             span.hero-photo-role Agentic Developer
 
   / Scroll indicator
   .absolute.bottom-8.left-1/2.transform.-translate-x-1/2.z-20
-    a.animate-float.text-white/60.hover:text-white.transition-colors href="#services"
+    a.animate-float.text-white/60.hover:text-white.transition-colors href="#services" aria-label=t('.services.title')
       svg.w-8.h-8 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
         path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"
 
@@ -250,7 +250,7 @@ section.py-20.bg-gray-50
                   .flex.items-start.gap-3
                     - if lp.image.present?
                       .flex-shrink-0
-                        = image_tag lp.image.medium.url, class: "w-16 h-16 rounded-lg object-contain", loading: :lazy
+                        = image_tag lp.image.medium.url, class: "w-16 h-16 rounded-lg object-contain", alt: "", loading: :lazy
                     div
                       h3.text-base.font-bold.text-gray-900.group-hover:text-blue-600.transition-colors = lp.title
                       p.text-sm.text-gray-500.mb-1 = lp.subtitle
@@ -271,7 +271,7 @@ section.py-20.bg-gray-50
                   .flex.items-start.gap-3
                     - if rp.image.present?
                       .flex-shrink-0
-                        = image_tag rp.image.medium.url, class: "w-16 h-16 rounded-lg object-contain", loading: :lazy
+                        = image_tag rp.image.medium.url, class: "w-16 h-16 rounded-lg object-contain", alt: "", loading: :lazy
                     div
                       h3.text-base.font-bold.text-gray-900.group-hover:text-blue-600.transition-colors = rp.title
                       p.text-sm.text-gray-500.mb-1 = rp.subtitle
@@ -330,7 +330,7 @@ section.py-20.bg-white
         .prose.prose-lg.text-gray-600.mb-8
           == t('.about_me.intro2')
         .flex.justify-center.mb-8
-          = image_tag('rene.jpg', class: "w-32 h-32 rounded-full object-cover shadow-lg", loading: :lazy)
+          = image_tag('rene.jpg', alt: "René Weteling", width: 128, height: 128, class: "w-32 h-32 rounded-full object-cover shadow-lg", loading: :lazy)
         .prose.prose-lg.text-gray-600
           == t('.about_me.intro3')
 
@@ -385,7 +385,7 @@ footer.bg-gray-950.text-gray-400.py-12
       | René Weteling, coding since 2006 -
       =<  Time.zone.now.year
     p.text-sm Made with ❤️ in ❌❌❌
-    p.text-xs.mt-2.text-gray-600 EOF 🤓
+    p.text-xs.mt-2.text-gray-400 EOF 🤓
 
 / Service card hover + stat counters (inline so they work without a Tailwind/webpacker rebuild)
 css:
