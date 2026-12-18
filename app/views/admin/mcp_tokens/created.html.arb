@@ -1,0 +1,40 @@
+panel "Token aangemaakt: #{resource.name}" do
+  div style: "padding: 1em;" do
+    para "Dit is de enige keer dat je deze URL ziet. Kopieer hem nu. Is hij weg, maak dan een nieuwe token aan.",
+         style: "font-weight: bold; color: #b45309;"
+
+    div style: "display: flex; gap: 0.5em; align-items: center; margin: 1em 0;" do
+      text_node tag(:input, type: "text", id: "mcp-url", value: connector_url(resource.plain_token), readonly: true,
+                    style: "flex: 1; font-family: monospace; padding: 0.5em;")
+      button "Kopieer", type: "button", id: "mcp-copy", class: "button"
+    end
+
+    para "Anders dan een wachtwoord kun je deze URL niet opnieuw opvragen. Wie hem heeft, kan jouw uren lezen en schrijven."
+
+    para do
+      link_to "Terug naar de tokens", admin_mcp_tokens_path, class: "button"
+    end
+
+    script do
+      raw <<~JS
+        document.getElementById('mcp-copy').addEventListener('click', function () {
+          var input = document.getElementById('mcp-url');
+          input.select();
+          var done = function () { document.getElementById('mcp-copy').textContent = 'Gekopieerd'; };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(input.value).then(done);
+          } else {
+            document.execCommand('copy');
+            done();
+          }
+        });
+      JS
+    end
+  end
+end
+
+panel "Uitleg" do
+  div style: "padding: 0 1em 1em;" do
+    render "admin/mcp_tokens/explanation"
+  end
+end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_12_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -115,6 +115,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_120000) do
     t.index ["project_id"], name: "index_hours_on_project_id"
   end
 
+  create_table "mcp_tokens", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "last_used_at"
+    t.string "name", null: false
+    t.string "token_digest", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["token_digest"], name: "index_mcp_tokens_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_mcp_tokens_on_user_id"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.text "content_en", default: "", null: false
     t.text "content_nl"
@@ -213,6 +224,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_120000) do
   add_foreign_key "blogs_tags", "tags"
   add_foreign_key "clients", "users"
   add_foreign_key "hours", "projects"
+  add_foreign_key "mcp_tokens", "users"
   add_foreign_key "projects", "clients"
   add_foreign_key "tags", "tags"
 end

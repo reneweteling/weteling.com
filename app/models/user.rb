@@ -6,6 +6,7 @@ class User < ApplicationRecord
   has_many :clients, dependent: :restrict_with_error
   has_many :projects, through: :clients
   has_many :hours, through: :projects
+  has_many :mcp_tokens, dependent: :destroy
   has_and_belongs_to_many :projects
 
   validates_presence_of :email, :name
