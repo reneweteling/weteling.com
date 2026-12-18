@@ -25,6 +25,10 @@ Rails.application.routes.draw do
     end
   end
 
+  # Remote MCP server, token either in the Authorization header or the path.
+  post '/mcp(/:token)', to: 'mcp#handle', format: false
+  match '/mcp(/:token)', to: 'mcp#not_allowed', via: [:get, :delete, :put, :patch], format: false
+
   get '/robots.txt', to: 'site#robots', format: false
 
   get "_ah/health", to: "application#health_check"
